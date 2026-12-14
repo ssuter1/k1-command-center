@@ -1,0 +1,52 @@
+services:
+  backend:
+    build: ./backend
+    container_name: k1-command-center-backend
+    restart: unless-stopped
+    init: true
+    environment:
+      PRINTER_HOST: "${PRINTER_HOST:?Set PRINTER_HOST in .env}"
+      PRINTER_USER: "${PRINTER_USER:-root}"
+      SECRETS_DIR: /run/k1-secrets
+      DATA_DIR: /data
+      TZ: "${TZ:-UTC}"
+    volumes:
+      - ./secrets/id_ecdsa:/run/k1-secrets/id_ecdsa:ro
+      - ./secrets/known_hosts:/run/k1-secrets/known_hosts:ro
+      - ./data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1.0
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build: ./frontend
+    environment:
+      PRINTER_HOST: "${PRINTER_HOST:?Set PRINTER_HOST in .env}"
+      CAMERA_PORT: "${CAMERA_PORT:-8080}"
+      NGINX_ENVSUBST_FILTER: "^(PRINTER_HOST|CAMERA_PORT)$"
+    container_name: k1-command-center-frontend
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${DASHBOARD_BIND:-127.0.0.1}:${DASHBOARD_PORT:-8088}:8080"
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    cpus: 0.5
