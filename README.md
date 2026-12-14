@@ -6,6 +6,15 @@ for the Creality K1 Max and Creality Filament System (CFS).
 Built for printer enthusiasts who want detailed real-time
 telemetry without replacing the stock Creality firmware.
 
+## Screenshots
+
+### Mission Control
+
+![K1 Command Center Dashboard](docs/images/dashboard.webp)
+
+### Thermal Telemetry and Diagnostics
+
+![Printer Diagnostics](docs/images/diagnostics.webp)
 ## Features
 
 - Live printer camera with fullscreen and snapshot support
