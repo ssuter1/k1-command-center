@@ -10,11 +10,11 @@ telemetry without replacing the stock Creality firmware.
 
 ### Mission Control
 
-![K1 Command Center Dashboard](docs/images/dashboard.webp)
+![K1 Command Center Dashboard](docs/images/dashboard.png)
 
 ### Thermal Telemetry and Diagnostics
 
-![Printer Diagnostics](docs/images/diagnostics.webp)
+![Printer Diagnostics](docs/images/diagnostics.png)
 ## Features
 
 - Live printer camera with fullscreen and snapshot support
